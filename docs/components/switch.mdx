@@ -1,0 +1,17 @@
+---
+title: Switch
+---
+
+Use Switch for a setting that updates immediately. Associate a visible label, keep the thumb position legible, and use disabled only while the setting is unavailable.
+
+```tsx
+import { Switch } from "@/components/ui/switch"
+import { Label } from "@/components/ui/label"
+
+<div className="flex items-center gap-2">
+  <Switch id="mono-audio" />
+  <Label htmlFor="mono-audio">Mono audio</Label>
+</div>
+```
+
+See these controls together in the [settings pattern](#settings-pattern).

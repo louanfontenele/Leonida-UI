@@ -1,0 +1,470 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant style-lyra (&:where(.style-lyra *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Inter Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+
+    /* Leonida supplemental color utilities */
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+    --color-special: var(--special);
+    --color-special-foreground: var(--special-foreground);
+    --color-glass-surface: var(--glass-surface);
+    --color-glass-border: var(--glass-border);
+    --color-gta-dusk: var(--gta-dusk);
+    --color-gta-orchid: var(--gta-orchid);
+    --color-gta-flamingo: var(--gta-flamingo);
+    --color-gta-coral: var(--gta-coral);
+    --color-gta-tangerine: var(--gta-tangerine);
+    --color-gta-amber: var(--gta-amber);
+    --color-gta-twilight: var(--gta-twilight);
+    --color-gta-midnight: var(--gta-midnight);
+    --color-gta-ink: var(--gta-ink);
+    --color-gta-abyss: var(--gta-abyss);
+    --color-gta-cream: var(--gta-cream);
+    --color-gta-lavender: var(--gta-lavender);
+    --color-gta-peach: var(--gta-peach);
+    --color-gta-pink: var(--gta-pink);
+    --color-hud-health: var(--hud-health);
+    --color-hud-stamina: var(--hud-stamina);
+    --color-hud-oxygen: var(--hud-oxygen);
+    --color-hud-ability: var(--hud-ability);
+    --color-hud-health-track: var(--hud-health-track);
+    --color-hud-stamina-track: var(--hud-stamina-track);
+    --color-hud-oxygen-track: var(--hud-oxygen-track);
+    --color-hud-ability-track: var(--hud-ability-track);
+    --color-hud-navigation: var(--hud-navigation);
+    --color-hud-tile: var(--hud-tile);
+    --color-hud-purchase: var(--hud-purchase);
+    --color-hud-surface: var(--hud-surface);
+    --color-hud-stats: var(--hud-stats);
+    --color-hud-gps: var(--hud-gps);
+    --color-hud-map-tint: var(--hud-map-tint);
+    --color-hud-avatar: var(--hud-avatar);
+    --color-hud-foreground: var(--hud-foreground);
+    --color-hud-cyan: var(--hud-cyan);
+    --color-hud-blue: var(--hud-blue);
+    --color-hud-green: var(--hud-green);
+    --color-hud-pink: var(--hud-pink);
+    --color-hud-yellow: var(--hud-yellow);
+    --color-hud-purple: var(--hud-purple);
+    --color-hud-call-green: var(--hud-call-green);
+    --color-hud-call-green-dark: var(--hud-call-green-dark);
+    --color-hud-icon-surface: var(--hud-icon-surface);
+    --color-hud-icon-border: var(--hud-icon-border);
+    --color-hud-phone: var(--hud-phone);
+    --color-hud-glass: var(--hud-glass);
+    --color-hud-border: var(--hud-border);
+    --color-hud-border-subtle: var(--hud-border-subtle);
+    --color-hud-border-strong: var(--hud-border-strong);
+}
+
+:root {
+    --choice-highlight: linear-gradient(105deg, #fff8f5 28%, #cbb3d1);
+    --choice-highlight-foreground: #1f1f38;
+    --control-fill: var(--primary);
+    --control-fill-foreground: var(--primary-foreground);
+    --control-track: color-mix(in srgb, var(--foreground) 12%, var(--background));
+    --control-edge: var(--input);
+    --control-knob: #fff8f5;
+
+    --background: #fff8f5;
+    --foreground: #1f1f38;
+    --card: #ffffff;
+    --card-foreground: #1f1f38;
+    --popover: #ffffff;
+    --popover-foreground: #1f1f38;
+    --primary: #813dbb;
+    --primary-foreground: #ffffff;
+    --secondary: #f0e8f5;
+    --secondary-foreground: #3b2854;
+    --muted: #f4edf2;
+    --muted-foreground: #6b6279;
+    --accent: #fce2e9;
+    --accent-foreground: #7e3a63;
+    --destructive: #b42348;
+    --border: #e5d6e6;
+    --input: #9d879f;
+    --ring: #813dbb;
+    --chart-1: #813dbb;
+    --chart-2: #cc46a0;
+    --chart-3: #f76685;
+    --chart-4: #ff885f;
+    --chart-5: #ffa948;
+    --radius: 0.625rem;
+    --sidebar: #f8eff5;
+    --sidebar-foreground: #1f1f38;
+    --sidebar-primary: #813dbb;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #fce2e9;
+    --sidebar-accent-foreground: #7e3a63;
+    --sidebar-border: #e5d6e6;
+    --sidebar-ring: #813dbb;
+
+    /* Semantic colors: web adaptations */
+    --destructive-foreground: #ffffff;
+    --success: #16764e;
+    --success-foreground: #ffffff;
+    --warning: #995100;
+    --warning-foreground: #ffffff;
+    --info: #087b82;
+    --info-foreground: #ffffff;
+    --special: #6546a3;
+    --special-foreground: #ffffff;
+    --glass-surface: rgb(255 255 255 / 82%);
+    --glass-border: rgb(31 31 56 / 15%);
+
+    /* Brand palette: Rockstar-inspired */
+    --gta-dusk: #4c5fca;
+    --gta-orchid: #813dbb;
+    --gta-flamingo: #cc46a0;
+    --gta-coral: #f76685;
+    --gta-tangerine: #ff885f;
+    --gta-amber: #ffa948;
+    --gta-twilight: #1f1f38;
+    --gta-midnight: #18182d;
+    --gta-ink: #111222;
+    --gta-abyss: #0c0d1b;
+    --gta-cream: #fff1dc;
+    --gta-lavender: #b586c3;
+    --gta-peach: #fec497;
+    --gta-pink: #e9639b;
+
+    /* HUD palette: Grand Figma Kit VI */
+    --hud-health: #ff9cb4;
+    --hud-stamina: #a7d7db;
+    --hud-oxygen: #7cffdc;
+    --hud-ability: #8068c3;
+    --hud-health-track: #8a6870;
+    --hud-stamina-track: #485c68;
+    --hud-oxygen-track: #197580;
+    --hud-ability-track: #3f2c77;
+    --hud-navigation: #ff85bc;
+    --hud-tile: #e56848;
+    --hud-purchase: #ffb3a1;
+    --hud-surface: #1c1e2a;
+    --hud-stats: #28252e;
+    --hud-gps: #2a2735;
+    --hud-map-tint: #241f2c;
+    --hud-avatar: #5d5f6e;
+    --hud-foreground: #f1ebfa;
+    --hud-cyan: #00ffd0;
+    --hud-blue: #4adeff;
+    --hud-green: #87ff77;
+    --hud-pink: #ff85bc;
+    --hud-yellow: #ffeea1;
+    --hud-call-green: #82d088;
+    --hud-call-green-dark: #5da24b;
+    --hud-icon-surface: #282828;
+    --hud-icon-border: #1c1c1c;
+    --hud-phone: rgb(46 44 49 / 75%);
+    --hud-glass: rgb(255 255 255 / 12%);
+    --hud-border: rgb(255 255 255 / 15%);
+    --hud-border-subtle: rgb(255 255 255 / 10%);
+    --hud-border-strong: rgb(255 255 255 / 33%);
+
+    /* Figma Component: adopted as an optional Leonida HUD accent. */
+    --hud-purple: #9531fe;
+    --figma-component-reference: var(--hud-purple);
+
+    /* Gradient recipes: adapted from earlier design specification. */
+    --gradient-sunset: linear-gradient(180deg, #4c5fca 0%, #813dbb 22%, #cc46a0 44%, #f76685 62%, #ff885f 80%, #ffa948 100%);
+    --gradient-night: linear-gradient(189deg, #1f1f38 0.55%, #18182d 30.38%, #111222 65.19%, #0c0d1b 100%);
+    --gradient-panel: linear-gradient(180deg, #38365d 0%, #2f2e52 30%, #252644 65%, #1f1f38 100%);
+    --gradient-peach: linear-gradient(0deg, #fec497 10%, #e9639b 100%);
+    --gradient-haze: radial-gradient(circle at 50% 50%, #f1b7bb 0%, #b586c3 50%, #766cac 100%);
+    --gradient-hud-tooltip: linear-gradient(90deg, #151327, #58586b);
+    --gradient-hud-call: radial-gradient(circle, #82d088, #5da24b);
+}
+
+.dark {
+    --control-fill: var(--hud-pink);
+    --background: #0c0d1b;
+    --foreground: #fff1dc;
+    --card: #18182d;
+    --card-foreground: #fff1dc;
+    --popover: #1f1f38;
+    --popover-foreground: #fff1dc;
+    --primary: #f76685;
+    --primary-foreground: #111222;
+    --secondary: #252644;
+    --secondary-foreground: #fff1dc;
+    --muted: #1f1f38;
+    --muted-foreground: #b9b5ce;
+    --accent: #38365d;
+    --accent-foreground: #fff1dc;
+    --destructive: #ff637d;
+    --border: #38365d;
+    --input: #716d92;
+    --ring: #f76685;
+    --chart-1: #f76685;
+    --chart-2: #a373d3;
+    --chart-3: #ff885f;
+    --chart-4: #ffa948;
+    --chart-5: #766cac;
+    --sidebar: #111222;
+    --sidebar-foreground: #fff1dc;
+    --sidebar-primary: #f76685;
+    --sidebar-primary-foreground: #111222;
+    --sidebar-accent: #252644;
+    --sidebar-accent-foreground: #fff1dc;
+    --sidebar-border: #38365d;
+    --sidebar-ring: #f76685;
+
+    /* Semantic colors: dark mode */
+    --destructive-foreground: #111222;
+    --success: #7cffdc;
+    --success-foreground: #111222;
+    --warning: #ffb458;
+    --warning-foreground: #111222;
+    --info: #a7d7db;
+    --info-foreground: #111222;
+    --special: #a373d3;
+    --special-foreground: #111222;
+    --glass-surface: var(--hud-phone);
+    --glass-border: var(--hud-border);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+/* Opt-in gradient utilities; existing components are unchanged. */
+@utility bg-gta-sunset {
+    background-image: var(--gradient-sunset);
+}
+
+@utility bg-gta-night {
+    background-image: var(--gradient-night);
+}
+
+@utility bg-gta-panel {
+    background-image: var(--gradient-panel);
+}
+
+@utility bg-gta-peach {
+    background-image: var(--gradient-peach);
+}
+
+@utility bg-gta-haze {
+    background-image: var(--gradient-haze);
+}
+
+@utility bg-hud-tooltip {
+    background-image: var(--gradient-hud-tooltip);
+}
+
+@utility bg-hud-call {
+    background-image: var(--gradient-hud-call);
+}
+
+/* Settings composition uses the same controls as the component catalog. */
+.leonida-settings {
+  --settings-surface: #432b4f;
+  --settings-edge: #a995aa;
+  --control-fill: var(--hud-pink);
+  --control-fill-foreground: var(--gta-ink);
+  --control-edge: #31233c;
+  --control-ring: #ad96b0;
+  --control-inner-edge: #36263e;
+  --control-track: color-mix(in srgb, var(--hud-foreground) 34%, var(--settings-surface));
+  --tabs-edge: var(--settings-edge);
+  --tabs-ink: var(--hud-foreground);
+  --tabs-face: #583c64;
+  --tabs-hover: #674773;
+  --tabs-selected: #fff8f5;
+  --tabs-selected-edge: #fff8f5;
+  --tabs-selected-ink: var(--gta-ink);
+  --ring: var(--hud-pink);
+  min-inline-size: 0;
+  color: var(--hud-foreground);
+  background: linear-gradient(142deg, #3b294c 12%, #68416d 75%, #84517e);
+  border: 1px solid var(--settings-edge);
+  padding: clamp(0.75rem, 4vw, 1.75rem);
+}
+
+.leonida-settings [data-slot="field-set"] { margin-top: 1rem; gap: 0.4rem; }
+.leonida-settings [data-slot="field-legend"] { font-size: 1.05rem; font-weight: 700; }
+.leonida-settings .settings-rows { gap: 0; }
+.leonida-settings .settings-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.5rem 0.7rem;
+  border-block-end: 1px solid var(--hud-border-strong);
+}
+
+.leonida-settings .settings-row [data-slot="field-label"] {
+  min-width: 0;
+  align-items: center;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: transparent;
+}
+
+.leonida-settings .settings-row:not([data-disabled="true"]):focus-within {
+  background: var(--choice-highlight);
+  color: var(--choice-highlight-foreground);
+  --ring: #813dbb;
+  --control-ring: #655170;
+}
+
+@media (hover: hover) {
+  .leonida-settings .settings-row:not([data-disabled="true"]):hover {
+    background: var(--choice-highlight);
+    color: var(--choice-highlight-foreground);
+    --control-ring: #655170;
+  }
+}
+
+.leonida-settings .settings-row[data-control="slider"] {
+  grid-template-columns: minmax(0, 1fr) clamp(4rem, 20%, 10.5rem) 4ch;
+  column-gap: clamp(0.5rem, 3%, 1.75rem);
+}
+
+.leonida-settings .settings-row[data-control="switch"] {
+  grid-template-columns: minmax(0, 1fr) 3ch auto;
+}
+
+.leonida-settings .settings-row[data-control="switch"] > span:nth-child(2) {
+  text-align: end;
+}
+
+.leonida-settings .settings-row[data-control="check"] {
+  grid-template-columns: minmax(0, 1fr) 1.5rem;
+}
+
+.leonida-settings .settings-row[data-control="check"] > :last-child {
+  justify-self: center;
+}
+
+.leonida-settings .settings-row[data-control="radio"] {
+  grid-template-columns: minmax(0, 1fr) 1.5rem;
+  min-block-size: 3.25rem;
+  padding-inline-end: 1rem;
+  border-block-end: 0;
+  box-shadow: inset 0 -1px var(--hud-border-strong);
+}
+
+.leonida-settings .settings-row[data-control="radio"] > [data-slot="radio-group-item"] {
+  place-self: center;
+}
+
+.leonida-settings .settings-row[data-control="stepper"] {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.leonida-settings .settings-choice-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: end;
+  gap: 0.25rem 0.75rem;
+  max-width: 8rem;
+}
+
+.leonida-settings .settings-choice-count { white-space: nowrap; }
+.leonida-settings .settings-stepper { display: flex; align-items: center; }
+.leonida-settings .settings-stepper:dir(rtl) svg { transform: scaleX(-1); }
+
+.leonida-settings .settings-row[data-disabled="true"] { color: #d7c5da; }
+.leonida-settings .settings-row[data-disabled="true"] [data-slot="field-label"],
+.leonida-settings .settings-row[data-disabled="true"] [data-slot="switch"] { opacity: 1; }
+.leonida-settings .settings-row[data-disabled="true"] [data-slot="switch"] {
+  --control-edge: #d7c5da;
+  --control-track: rgb(255 255 255 / 13%);
+}
+
+.leonida-settings .settings-slider { width: 100%; min-width: 0; }
+.leonida-settings output { min-width: 3ch; text-align: end; font-variant-numeric: tabular-nums; }
+.leonida-settings .settings-note { font-size: 0.75rem; color: #ecdff0; }
+
+:is(
+  [data-slot="select-item"],
+  :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]):is(
+    [data-slot^="dropdown-menu-"], [data-slot^="context-menu-"], [data-slot^="menubar-"]
+  )
+):not([data-disabled], [aria-disabled="true"], [data-variant="destructive"]):is([data-highlighted], :focus-visible) {
+  background: var(--choice-highlight);
+  color: var(--choice-highlight-foreground);
+  box-shadow: inset 0 0 0 1px var(--choice-highlight-foreground);
+
+  & svg { color: inherit; }
+
+  @media (forced-colors: active) {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}
+
+.docs-prose {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.docs-prose h2 { font-size: 1.25rem; font-weight: 650; }
+.docs-prose h3 { font-size: 1rem; font-weight: 650; }
+.docs-prose a { color: var(--primary); text-decoration: underline; text-underline-offset: 0.2em; }
+.docs-prose ul { padding-inline-start: 1.3rem; list-style: disc; }
+.docs-prose :not(pre) > code { padding: 0.13em 0.24em; background: var(--muted); font-size: 0.9em; }

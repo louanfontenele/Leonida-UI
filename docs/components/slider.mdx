@@ -1,0 +1,17 @@
+---
+title: Slider
+---
+
+Use a number for one thumb and an array for multiple thumbs. Label every thumb and pair the control with a visible readout when the exact value matters.
+
+```tsx
+import { Slider } from "@/components/ui/slider"
+
+<Slider defaultValue={70} step={5} thumbLabel="Volume" />
+<Slider
+  defaultValue={[20, 80]}
+  getAriaLabel={(index) => index === 0 ? "Minimum" : "Maximum"}
+/>
+```
+
+See these controls together in the [settings pattern](#settings-pattern).

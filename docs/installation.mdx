@@ -1,0 +1,27 @@
+---
+title: Installation
+---
+
+Leonida UI is a source-based React kit. The workspace includes the component files, interactive examples, and theme tokens.
+
+## Run the workspace
+
+Use Node.js 22.13 or later on the 22.x line, or Node.js 24 or later, with pnpm 11.22.0.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+## Use components
+
+Import local components from `@/components/ui`. If you move component files into another app, bring their referenced local files and the styles from `src/index.css`. Keep the Tailwind import and the `style-lyra` class on the document so the adapted examples and portaled content can use the Lyra utilities.
+
+```tsx
+import { Button } from "@/components/ui/button"
+
+<Button>Save preferences</Button>
+```
+
+- [Browse components](#components)
+- [Read the theming guide](#theming)

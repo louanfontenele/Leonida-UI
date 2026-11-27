@@ -1,0 +1,20 @@
+---
+title: Settings pattern
+---
+
+import { SettingsPreview } from "@/catalog/settings-preview"
+
+Compose related settings from shared form controls. Group controls by purpose. Keep each group on a shared alignment grid and reserve a column for numeric readouts. A profile with a short set of choices can be changed in place with previous and next buttons.
+
+<SettingsPreview />
+
+## Control choices
+
+- [Switch](#switch) changes an immediate on or off setting.
+- [Checkbox](#checkbox) represents an independent selection, including a mixed state for grouped selections.
+- [Radio Group](#radio-group) selects exactly one option from a group.
+- [Slider](#slider) adjusts a value along a range. Show a readout alongside it.
+
+## Unavailable settings
+
+Use the control's disabled state and keep a readable explanation close to the row. The lock icon reinforces that the option is unavailable. Keyboard navigation skips the disabled control.

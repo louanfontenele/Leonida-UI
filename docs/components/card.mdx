@@ -1,0 +1,27 @@
+---
+title: Card
+---
+
+Use the `context` variant for details tied to a changing selection. Place an optional `CardStatus` between the title and description when a short status helps the reader act. Pair a decorative icon with text that explains the status.
+
+```tsx
+import { Clock } from "lucide-react"
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardStatus,
+  CardTitle,
+} from "@/components/ui/card"
+
+;<Card variant="context">
+  <CardHeader>
+    <CardTitle>Ferry Terminal</CardTitle>
+    <CardStatus>
+      <Clock aria-hidden="true" />
+      <span>Service until dusk</span>
+    </CardStatus>
+    <CardDescription>Meet the evening ferry at the causeway.</CardDescription>
+  </CardHeader>
+</Card>
+```

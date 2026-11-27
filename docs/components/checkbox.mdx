@@ -1,0 +1,17 @@
+---
+title: Checkbox
+---
+
+Use a square Checkbox for an independent selection or a selection that will be submitted. Use a Switch for a setting that takes effect immediately. The mixed state uses a minus inside the square.
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@/components/ui/label"
+
+<div className="flex items-center gap-2">
+  <Checkbox id="alignment-guides" defaultChecked />
+  <Label htmlFor="alignment-guides">Show alignment guides</Label>
+</div>
+```
+
+See these controls together in the [settings pattern](#settings-pattern).

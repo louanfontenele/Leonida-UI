@@ -1,0 +1,342 @@
+.harbor-hud {
+  --harbor-ink: var(--gta-ink);
+  --harbor-selection: linear-gradient(
+    105deg,
+    #f9f9f9 0%,
+    #f9f9f9 48%,
+    #b5a9ba 100%
+  );
+  --harbor-route: #23e8ce;
+  --harbor-accent: #fd8ab5;
+  color: var(--hud-foreground);
+  background: var(--gradient-night);
+  border: 1px solid var(--hud-border-strong);
+  box-shadow: 0 18px 48px rgb(12 13 27 / 24%);
+}
+
+.harbor-header,
+.harbor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem clamp(0.75rem, 3vw, 1.5rem);
+}
+
+.harbor-header {
+  border-bottom: 1px solid var(--hud-border);
+  background: linear-gradient(
+    113deg,
+    var(--gta-twilight) 26%,
+    color-mix(in srgb, var(--gta-orchid) 42%, var(--gta-midnight))
+  );
+}
+
+.harbor-header h1 {
+  font-size: clamp(1.65rem, 4vw, 2.75rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.harbor-header p {
+  margin-top: 0.3rem;
+  color: var(--gta-cream);
+  font-size: 0.82rem;
+}
+
+.harbor-telemetry {
+  display: grid;
+  justify-items: end;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.harbor-telemetry > span,
+.harbor-bearing,
+.harbor-water {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.harbor-telemetry svg,
+.harbor-bearing svg,
+.harbor-water svg,
+.harbor-meters svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.harbor-telemetry svg {
+  color: var(--hud-stamina);
+}
+
+.harbor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 72rem) {
+  .harbor-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 30%);
+  }
+}
+
+.harbor-map {
+  position: relative;
+  min-height: clamp(18rem, 40vw, 29rem);
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--hud-gps);
+}
+
+.harbor-map-layer,
+.harbor-chart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.harbor-bearing,
+.harbor-location {
+  position: absolute;
+  z-index: 1;
+  padding: 0.6rem 0.75rem;
+  background: color-mix(in srgb, var(--harbor-ink) 87%, transparent);
+  border: 1px solid var(--hud-border-strong);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.harbor-bearing {
+  top: 0.75rem;
+  left: 0.75rem;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.harbor-bearing svg,
+.harbor-bearing span {
+  color: var(--hud-stamina);
+}
+
+.harbor-water {
+  position: absolute;
+  left: 7%;
+  top: 64%;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--hud-stamina);
+  text-shadow: 0 1px 5px var(--harbor-ink);
+}
+
+.harbor-location {
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  gap: 0.2rem;
+  border-right: 3px solid var(--harbor-accent);
+}
+
+.harbor-location span {
+  font-size: 0.68rem;
+}
+.harbor-location strong {
+  font-size: 1.03rem;
+}
+
+.harbor-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  transform: translate(-50%, -50%);
+  background: var(--hud-surface);
+  border: 1px solid var(--hud-border-strong);
+  color: var(--hud-foreground);
+  cursor: pointer;
+  box-shadow: 0 2px 9px var(--harbor-ink);
+}
+
+.harbor-pin svg {
+  width: 1rem;
+  height: 1rem;
+}
+.harbor-pin[data-route] {
+  border-color: var(--harbor-route);
+}
+.harbor-pin:hover {
+  border-color: var(--hud-foreground);
+}
+
+.harbor-pin[aria-pressed="true"] {
+  color: var(--harbor-ink);
+  background: var(--gradient-peach);
+  outline: 1px solid var(--hud-foreground);
+  outline-offset: 3px;
+}
+
+.harbor-hud button:focus-visible {
+  outline: 2px solid var(--hud-cyan);
+  outline-offset: 3px;
+}
+
+.harbor-dock {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border-inline-start: 1px solid var(--hud-border);
+  background: linear-gradient(
+    145deg,
+    var(--hud-surface),
+    color-mix(in srgb, var(--gta-orchid) 19%, var(--harbor-ink))
+  );
+}
+
+.harbor-tabs {
+  width: 100%;
+  --tabs-edge: var(--hud-border-strong);
+  --tabs-face: var(--hud-surface);
+  --tabs-hover: var(--gta-twilight);
+  --tabs-ink: var(--hud-foreground);
+  --tabs-selected: var(--hud-foreground);
+  --tabs-selected-edge: var(--hud-foreground);
+  --tabs-selected-ink: var(--harbor-ink);
+}
+
+.harbor-panel:not([hidden]) {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+  min-height: 11.8rem;
+  color: var(--hud-foreground);
+  font-size: 0.82rem;
+}
+
+.harbor-panel > p {
+  min-height: 2.5em;
+}
+
+.harbor-choices {
+  display: grid;
+}
+
+.harbor-choices button,
+.harbor-display-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 0.4rem;
+  padding: 0.45rem 0.55rem;
+}
+
+.harbor-choices button {
+  cursor: pointer;
+  border-bottom: 1px solid var(--hud-border);
+}
+.harbor-choices button:hover {
+  background: var(--hud-glass);
+}
+.harbor-choices button[aria-pressed="true"] {
+  background: var(--harbor-selection);
+  color: var(--harbor-ink);
+  box-shadow: inset 3px 0 var(--harbor-accent);
+}
+
+.harbor-choices button span {
+  font-size: 0.73rem;
+  white-space: nowrap;
+}
+
+.harbor-action[data-slot="button"] {
+  background: var(--harbor-accent);
+  color: var(--harbor-ink);
+}
+.harbor-action[data-slot="button"]:hover {
+  background: var(--gta-peach);
+}
+
+.harbor-station {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--gradient-hud-tooltip);
+}
+
+.harbor-station strong {
+  font-size: 1.15rem;
+}
+
+.harbor-panel [data-slot="slider-track"] {
+  background: var(--hud-glass);
+}
+.harbor-panel [data-slot="slider-range"],
+.harbor-panel [data-slot="switch"][data-checked] {
+  background: var(--harbor-accent);
+}
+
+.harbor-meters {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: auto;
+  border-top: 1px solid var(--hud-border);
+  padding-top: 0.8rem;
+}
+
+.harbor-meters [data-slot="progress"] {
+  gap: 0.25rem;
+}
+.harbor-meters [data-slot="progress-value"] {
+  color: var(--hud-foreground);
+}
+.harbor-meters [data-slot="progress-label"] svg {
+  color: var(--meter-fill);
+}
+.harbor-meters [data-slot="progress-track"] {
+  height: 0.26rem;
+  background: var(--meter-track);
+}
+.harbor-meters [data-slot="progress-indicator"] {
+  background: var(--meter-fill);
+}
+
+.harbor-meters [data-tone="health"] {
+  --meter-fill: #eda8bf;
+  --meter-track: var(--hud-health-track);
+}
+
+.harbor-meters [data-tone="stamina"] {
+  --meter-fill: #70e4cf;
+  --meter-track: var(--hud-stamina-track);
+}
+
+.harbor-meters [data-tone="focus"] {
+  --meter-fill: #9f82f9;
+  --meter-track: var(--hud-ability-track);
+}
+
+.harbor-footer {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  border-top: 1px solid var(--hud-border);
+}
+
+.harbor-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.harbor-footer kbd {
+  background: var(--hud-glass);
+  color: var(--hud-foreground);
+}

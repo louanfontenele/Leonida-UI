@@ -1,0 +1,23 @@
+---
+title: Radio Group
+---
+
+Use RadioGroup when the user must choose one option. Wrap each radio with a visible label and give the group a name. The selected option adds a colored center dot to the outlined ring.
+
+```tsx
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+
+<RadioGroup aria-label="Layout density" defaultValue="compact">
+  <div className="flex items-center gap-2">
+    <RadioGroupItem value="compact" id="compact" />
+    <Label htmlFor="compact">Compact</Label>
+  </div>
+  <div className="flex items-center gap-2">
+    <RadioGroupItem value="roomy" id="roomy" />
+    <Label htmlFor="roomy">Roomy</Label>
+  </div>
+</RadioGroup>
+```
+
+See these controls together in the [settings pattern](#settings-pattern).
