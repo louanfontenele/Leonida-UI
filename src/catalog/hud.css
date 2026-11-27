@@ -32,10 +32,18 @@
   );
 }
 
+.harbor-header h1,
+.harbor-location strong,
+.harbor-action[data-slot="button"],
+.harbor-station strong,
+.harbor-footer {
+  font-family: var(--font-hud-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
 .harbor-header h1 {
   font-size: clamp(1.65rem, 4vw, 2.75rem);
-  font-weight: 750;
-  letter-spacing: -0.055em;
   line-height: 1.08;
 }
 
@@ -51,6 +59,11 @@
   gap: 0.4rem;
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
+}
+
+.harbor-balance {
+  font-family: var(--hud-balance-family);
+  font-weight: var(--hud-balance-weight);
 }
 
 .harbor-telemetry > span,
@@ -258,6 +271,7 @@
 .harbor-action[data-slot="button"] {
   background: var(--harbor-accent);
   color: var(--harbor-ink);
+  font-size: 0.875rem;
 }
 .harbor-action[data-slot="button"]:hover {
   background: var(--gta-peach);
@@ -292,42 +306,29 @@
   padding-top: 0.8rem;
 }
 
-.harbor-meters [data-slot="progress"] {
-  gap: 0.25rem;
-}
-.harbor-meters [data-slot="progress-value"] {
-  color: var(--hud-foreground);
-}
 .harbor-meters [data-slot="progress-label"] svg {
-  color: var(--meter-fill);
-}
-.harbor-meters [data-slot="progress-track"] {
-  height: 0.26rem;
-  background: var(--meter-track);
-}
-.harbor-meters [data-slot="progress-indicator"] {
-  background: var(--meter-fill);
+  color: var(--progress-fill);
 }
 
 .harbor-meters [data-tone="health"] {
-  --meter-fill: #eda8bf;
-  --meter-track: var(--hud-health-track);
+  --progress-fill: #eda8bf;
+  --progress-track: var(--hud-health-track);
 }
 
 .harbor-meters [data-tone="stamina"] {
-  --meter-fill: #70e4cf;
-  --meter-track: var(--hud-stamina-track);
+  --progress-fill: #70e4cf;
+  --progress-track: var(--hud-stamina-track);
 }
 
 .harbor-meters [data-tone="focus"] {
-  --meter-fill: #9f82f9;
-  --meter-track: var(--hud-ability-track);
+  --progress-fill: #9f82f9;
+  --progress-track: var(--hud-ability-track);
 }
 
 .harbor-footer {
   justify-content: flex-start;
   flex-wrap: wrap;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   border-top: 1px solid var(--hud-border);
 }
 
@@ -335,8 +336,4 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-}
-.harbor-footer kbd {
-  background: var(--hud-glass);
-  color: var(--hud-foreground);
 }

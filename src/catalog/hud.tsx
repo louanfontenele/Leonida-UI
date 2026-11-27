@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useId, useState } from "react"
 import {
   Anchor,
   Binoculars,
@@ -33,6 +33,11 @@ import {
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { HarborMap, harborStops } from "./harbor-map"
 import "./hud.css"
 
@@ -49,6 +54,7 @@ const meters = [
 ]
 
 export function HudPreview() {
+  const pinDetailsId = useId()
   const [selected, setSelected] = useState(1)
   const [destination, setDestination] = useState<number | null>(1)
   const [station, setStation] = useState(0)
@@ -78,7 +84,9 @@ export function HudPreview() {
           <div className="harbor-telemetry">
             <span>
               <Wallet aria-hidden="true" />{" "}
-              <span className="sr-only">Cash</span> $840
+              <span className="harbor-balance text-base leading-none">
+                <span className="sr-only">Cash</span> $840
+              </span>
             </span>
             <span>
               <Signal aria-hidden="true" /> 18:42
@@ -107,19 +115,24 @@ export function HudPreview() {
           </span>
           {harborStops.map((place, index) => {
             const Icon = markers[index]
+            const detailsId = `${pinDetailsId}-${index}`
             return (
-              <button
-                type="button"
-                className="harbor-pin"
-                key={place.name}
-                aria-label={place.name}
-                aria-pressed={selected === index}
-                data-route={destination === index || undefined}
-                style={{ left: `${place.x}%`, top: `${place.y}%` }}
-                onClick={() => setSelected(index)}
-              >
-                <Icon aria-hidden="true" />
-              </button>
+              <Tooltip key={place.name}>
+                <TooltipTrigger
+                  className="harbor-pin"
+                  aria-label={place.name}
+                  aria-describedby={detailsId}
+                  aria-pressed={selected === index}
+                  data-route={destination === index || undefined}
+                  style={{ left: `${place.x}%`, top: `${place.y}%` }}
+                  onClick={() => setSelected(index)}
+                >
+                  <Icon aria-hidden="true" />
+                </TooltipTrigger>
+                <TooltipContent id={detailsId} variant="hud" sideOffset={8}>
+                  {place.distance} from your position
+                </TooltipContent>
+              </Tooltip>
             )
           })}
           <div className="harbor-location" aria-live="polite">
@@ -242,6 +255,7 @@ export function HudPreview() {
                   aria-label={label}
                   key={label}
                   value={value}
+                  variant="hud"
                   data-tone={tone}
                 >
                   <ProgressLabel className="flex items-center gap-2">
@@ -258,10 +272,10 @@ export function HudPreview() {
 
       <footer className="harbor-footer">
         <span>
-          <Kbd>Tab</Kbd> Move focus
+          <Kbd variant="hud">Tab</Kbd> Move focus
         </span>
         <span>
-          <Kbd>←</Kbd> <Kbd>→</Kbd> Switch tabs
+          <Kbd variant="hud">←</Kbd> <Kbd variant="hud">→</Kbd> Switch tabs
         </span>
       </footer>
     </section>

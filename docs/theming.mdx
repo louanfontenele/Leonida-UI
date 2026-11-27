@@ -6,6 +6,14 @@ title: Theming
 
 The kit defines Midnight and Sunset through semantic CSS variables in `src/index.css`. Use roles such as `--background`, `--foreground`, `--primary`, and `--ring` so components follow the current theme.
 
+## Typography
+
+Use Barlow Condensed Bold for panel tabs, contextual headings, HUD actions, and short shortcut labels. Body copy, settings labels, readouts, and key names use Inter. In the Harbor HUD, the cash counter uses Barlow Condensed ExtraBold to give the amount a distinct emphasis.
+
+### Local font preview
+
+For a local preview with your own licensed files, place `GTAArtDeco_Regular.woff2`, `GTAArtDeco_Medium.woff2`, `GTAArtDeco_Bold.woff2`, `GTAArtDeco_CondensedBold.woff2`, and `PricedownGTAVInt.woff2` in `src/fonts`. Run `pnpm dev` locally and open `/?fonts=local#hud` or `/?fonts=local#settings-pattern`. The preview uses Art Deco for settings and HUD copy, Condensed for headings and short action labels, and Pricedown for the cash counter. Production builds use the bundled fonts above.
+
 ## Controls and settings
 
 Use the control tokens for the outline, track, fill, and thumb. The reference-inspired plum surface is demonstrated in the [settings pattern](#settings-pattern). It overrides the control tokens within the preview.

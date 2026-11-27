@@ -18,7 +18,7 @@ function Card({
       className={cn(
         "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-none bg-card py-(--card-spacing) text-xs/relaxed text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-none *:[img:last-child]:rounded-none",
         variant === "context" &&
-          "relative gap-2 border border-hud-border bg-[linear-gradient(116deg,var(--hud-surface),color-mix(in_srgb,var(--hud-gps)_88%,transparent))] text-hud-foreground ring-0 backdrop-blur-sm before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-linear-to-r before:from-hud-pink before:to-hud-pink/60",
+          "relative gap-2 border border-hud-border bg-[linear-gradient(116deg,var(--hud-surface),color-mix(in_srgb,var(--hud-gps)_88%,transparent))] text-hud-foreground ring-0 backdrop-blur-sm before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-hud-pink",
         className
       )}
       {...props}
@@ -44,7 +44,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-title"
       className={cn(
-        "font-heading text-sm font-medium group-data-[variant=context]/card:text-base group-data-[variant=context]/card:leading-tight group-data-[variant=context]/card:font-semibold",
+        "font-heading text-sm font-medium group-data-[variant=context]/card:font-hud-heading group-data-[variant=context]/card:text-lg group-data-[variant=context]/card:leading-tight group-data-[variant=context]/card:font-bold group-data-[variant=context]/card:uppercase",
         className
       )}
       {...props}

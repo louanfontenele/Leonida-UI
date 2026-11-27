@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Fonts supplied for the local preview
+/src/fonts/*
+!/src/fonts/preview.css
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -3,10 +3,7 @@ import { FileIcon } from "lucide-react"
 
 import * as React from "react"
 
-import {
-  Example,
-  ExampleWrapper,
-} from "@/catalog/example"
+import { Example, ExampleWrapper } from "@/catalog/example"
 import {
   Item,
   ItemActions,
@@ -25,11 +22,25 @@ import { Slider } from "@/components/ui/slider"
 export default function ProgressExample() {
   return (
     <ExampleWrapper>
+      <ProgressHud />
       <ProgressValues />
       <ProgressWithLabel />
       <ProgressControlled />
       <FileUploadList />
     </ExampleWrapper>
+  )
+}
+
+function ProgressHud() {
+  return (
+    <Example title="HUD meter">
+      <div className="w-full border border-hud-border bg-hud-surface p-3">
+        <Progress value={67} variant="hud">
+          <ProgressLabel>Battery charge</ProgressLabel>
+          <ProgressValue />
+        </Progress>
+      </div>
+    </Example>
   )
 }
 
@@ -114,8 +125,7 @@ function FileUploadList() {
         {files.map((file) => (
           <Item key={file.id} size="xs" className="px-0">
             <ItemMedia variant="icon">
-              <FileIcon
-                className="size-5" />
+              <FileIcon className="size-5" />
             </ItemMedia>
             <ItemContent className="inline-block truncate">
               <ItemTitle className="inline">{file.name}</ItemTitle>

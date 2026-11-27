@@ -1,10 +1,12 @@
 // Adapted from the shadcn/ui Base Lyra registry (MIT).
-import { ArrowLeftIcon, ArrowRightIcon, CircleDashedIcon, SaveIcon } from "lucide-react"
-
 import {
-  Example,
-  ExampleWrapper,
-} from "@/catalog/example"
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  CircleDashedIcon,
+  SaveIcon,
+} from "lucide-react"
+
+import { Example, ExampleWrapper } from "@/catalog/example"
 import { Button } from "@/components/ui/button"
 import {
   InputGroup,
@@ -21,6 +23,7 @@ import {
 export default function KbdExample() {
   return (
     <ExampleWrapper>
+      <KbdHud />
       <KbdBasic />
       <KbdModifierKeys />
       <KbdGroupExample />
@@ -31,6 +34,19 @@ export default function KbdExample() {
       <KbdInTooltip />
       <KbdWithSamp />
     </ExampleWrapper>
+  )
+}
+
+function KbdHud() {
+  return (
+    <Example title="HUD prompt">
+      <div className="flex w-full flex-wrap items-center gap-2 bg-hud-surface p-3 text-hud-foreground">
+        <Kbd variant="hud">Tab</Kbd>
+        <span className="font-hud-heading text-sm font-bold uppercase">
+          Move focus
+        </span>
+      </div>
+    </Example>
   )
 }
 

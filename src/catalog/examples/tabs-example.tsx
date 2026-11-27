@@ -1,11 +1,13 @@
 // Adapted from the shadcn/ui Base Lyra registry (MIT).
 import {
   AppWindowIcon,
+  CameraIcon,
   CodeIcon,
-  HomeIcon,
+  LayersIcon,
   MoreHorizontalIcon,
-  SearchIcon,
-  SettingsIcon,
+  PaletteIcon,
+  SunIcon,
+  WandSparklesIcon,
 } from "lucide-react"
 
 import { Example, ExampleWrapper } from "@/catalog/example"
@@ -183,20 +185,40 @@ function TabsWithIcons() {
 }
 
 function TabsIconOnly() {
+  const modes = [
+    { name: "Camera", icon: CameraIcon, detail: "Frame the current view." },
+    {
+      name: "Effects",
+      icon: WandSparklesIcon,
+      detail: "Adjust visual effects.",
+    },
+    { name: "Lighting", icon: SunIcon, detail: "Review lighting settings." },
+    { name: "Layers", icon: LayersIcon, detail: "Choose the visible layers." },
+    { name: "Color", icon: PaletteIcon, detail: "Review the color palette." },
+  ]
+
   return (
-    <Example title="Icon Only">
-      <Tabs defaultValue="home">
-        <TabsList>
-          <TabsTrigger value="home">
-            <HomeIcon />
-          </TabsTrigger>
-          <TabsTrigger value="search">
-            <SearchIcon />
-          </TabsTrigger>
-          <TabsTrigger value="settings">
-            <SettingsIcon />
-          </TabsTrigger>
+    <Example title="Icon-only panel tabs">
+      <Tabs
+        defaultValue="Camera"
+        className="w-full min-w-0 bg-hud-surface p-2 text-hud-foreground"
+      >
+        <TabsList
+          variant="panel"
+          aria-label="View modes"
+          className="[--tabs-edge:var(--hud-border-strong)] [--tabs-face:var(--hud-glass)] [--tabs-hover:var(--gta-twilight)] [--tabs-ink:var(--hud-foreground)] [--tabs-selected-edge:var(--hud-foreground)] [--tabs-selected-ink:var(--gta-ink)] [--tabs-selected:var(--hud-foreground)]"
+        >
+          {modes.map(({ name, icon: Icon }) => (
+            <TabsTrigger key={name} value={name} aria-label={name} iconOnly>
+              <Icon aria-hidden="true" />
+            </TabsTrigger>
+          ))}
         </TabsList>
+        {modes.map(({ name, detail }) => (
+          <TabsContent key={name} value={name} className="px-1">
+            {detail}
+          </TabsContent>
+        ))}
       </Tabs>
     </Example>
   )

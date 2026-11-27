@@ -49,7 +49,7 @@ function Slider({
                 getAriaLabel ?? (thumbLabel ? () => thumbLabel : undefined)
               }
               key={index}
-              className="relative block h-[1.125rem] w-1 shrink-0 rounded-none border border-[var(--control-edge)] bg-[var(--control-fill)] ring-ring/50 transition-shadow select-none after:absolute after:-inset-2 hover:ring-1 focus-visible:ring-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:ring-1 disabled:pointer-events-none disabled:opacity-50 [[data-orientation=vertical]_&]:h-1 [[data-orientation=vertical]_&]:w-[1.125rem]"
+              className="relative block h-4 w-1 shrink-0 rounded-none border border-[var(--control-edge)] bg-[var(--control-fill)] ring-ring/50 transition-shadow select-none after:absolute after:-inset-2 hover:ring-1 focus-visible:ring-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:ring-1 disabled:pointer-events-none disabled:opacity-50 [[data-orientation=vertical]_&]:h-1 [[data-orientation=vertical]_&]:w-4"
             />
           )
         )}

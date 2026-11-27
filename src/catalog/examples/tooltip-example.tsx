@@ -1,10 +1,7 @@
 // Adapted from the shadcn/ui Base Lyra registry (MIT).
 import { InfoIcon, SaveIcon } from "lucide-react"
 
-import {
-  Example,
-  ExampleWrapper,
-} from "@/catalog/example"
+import { Example, ExampleWrapper } from "@/catalog/example"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
 import {
@@ -16,6 +13,7 @@ import {
 export default function TooltipExample() {
   return (
     <ExampleWrapper>
+      <TooltipHud />
       <TooltipBasic />
       <TooltipSides />
       <TooltipWithIcon />
@@ -25,6 +23,21 @@ export default function TooltipExample() {
       <TooltipOnLink />
       <TooltipFormatted />
     </ExampleWrapper>
+  )
+}
+
+function TooltipHud() {
+  return (
+    <Example title="HUD tooltip">
+      <Tooltip>
+        <TooltipTrigger render={<Button variant="outline" className="w-fit" />}>
+          Harbor conditions
+        </TooltipTrigger>
+        <TooltipContent variant="hud" sideOffset={8}>
+          Evening ferries depart from the east pier.
+        </TooltipContent>
+      </Tooltip>
+    </Example>
   )
 }
 

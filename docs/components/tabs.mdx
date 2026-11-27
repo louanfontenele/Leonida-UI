@@ -2,7 +2,7 @@
 title: Tabs
 ---
 
-Use `line` for peer destinations and `panel` for switching modes within the same view. Panel tabs size to their labels. The outer edges of the first and last tabs are straight, and the edges between tabs are angled. When the list runs out of room, it scrolls horizontally.
+Use `line` for peer destinations and `panel` for switching modes within the same view. Panel tabs size to their labels. The first and last outer edges are straight, with angled edges between tabs. A soft fade marks each edge with more tabs offscreen. For an icon-only panel tab, set `iconOnly` and give the trigger an `aria-label`.
 
 ```tsx
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"

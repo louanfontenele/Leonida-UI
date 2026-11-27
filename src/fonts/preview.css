@@ -1,0 +1,53 @@
+@font-face {
+  font-family: "GTA Art Deco Preview";
+  src: url("./GTAArtDeco_Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GTA Art Deco Preview";
+  src: url("./GTAArtDeco_Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GTA Art Deco Preview";
+  src: url("./GTAArtDeco_Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GTA Art Deco Condensed Preview";
+  src: url("./GTAArtDeco_CondensedBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pricedown Preview";
+  src: url("./PricedownGTAVInt.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --hud-heading-family:
+    "GTA Art Deco Condensed Preview", "Barlow Condensed", var(--font-sans);
+  --hud-balance-family: "Pricedown Preview", var(--hud-heading-family);
+  --hud-balance-weight: 400;
+}
+
+.leonida-settings,
+.harbor-hud,
+[data-slot="card"][data-variant="context"],
+[data-slot="tooltip-content"][data-variant="hud"] {
+  font-family: "GTA Art Deco Preview", var(--font-sans);
+}
